@@ -5,6 +5,7 @@ import * as store from './store';
 import type { Alarm } from './store';
 import { parseKst, DAY } from './time';
 import * as logger from './logger';
+import * as commandLog from './commandLog';
 import * as leveling from './leveling';
 import * as shop from './shop';
 import { handleMusicCommand } from './music/registry';
@@ -346,6 +347,7 @@ client.on('interactionCreate', async (interaction) => {
 });
 
 logger.register(client); // 로그 채널 기능
+commandLog.register(client); // 모든 서버의 명령어 활동을 파일에 기록 + 지난 기록 압축
 leveling.register(client); // 레벨링 (채팅/음성 포인트)
 shop.register(client); // 상점 (관리자 패스 만료 처리)
 tts.register(client); // TTS 채팅 읽기
